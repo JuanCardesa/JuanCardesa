@@ -1,93 +1,77 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-header-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/profile-header-light.svg">
-  <img src="assets/profile-header-light.svg" alt="Juan Cardesa — backend engineering with a security mindset" width="100%">
-</picture>
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/profile-header-dark.svg">
+    <img src="assets/profile-header-light.svg" alt="Juan Cardesa. Backend and application security. Seville, Spain." width="100%">
+  </picture>
+</p>
 
-# Hi, I'm Juan 👋
+I build backends, APIs and defensive security tools, most of them in Python. I'm finishing my Software Engineering degree in Seville and looking for a **junior backend role**.
 
-**Backend engineering with a security mindset—and a healthy curiosity for how things break.**
+I built my first PC at 13 and still like taking things apart to see how they fail.
 
-I've been curious about computers since I built my first PC at 13. These days, that curiosity goes into backends, APIs, automation, and defensive tools—the kind that catch problems early and explain what happened.
+[Portfolio](https://juancardesa.dev) · [LinkedIn](https://www.linkedin.com/in/juan-cardesa-sosa-a39623258/)
 
-I'm finishing my Software Engineering degree in Seville, Spain, and working towards a junior backend role where I can keep building useful things and asking good questions.
+## Projects
 
-📍 **Seville, Spain** · 🎓 **Finishing Software Engineering** · 🛠️ **Currently building defensive tools**
+### [Secret Scanner CLI](https://github.com/JuanCardesa/secret-scanner-cli)
 
-[Portfolio](https://juancardesa.dev) · [LinkedIn](https://www.linkedin.com/in/juan-cardesa-sosa-a39623258/) · [My flagship project](https://github.com/JuanCardesa/secret-scanner-cli)
+Deleting an API key from your code leaves it in the Git history. This Python CLI scans a repository or a whole GitHub organization through the API, so you can audit recent commits without cloning anything.
 
-## A little more about me
-
-Give me an API, an edge case, or a suspicious assumption and I'll probably want to poke at it. I like projects that are useful, explain themselves, and are honest about what they cannot do yet.
-
-## Things I've been building
-
-### 🔐 The one that looks for secrets
-
-#### [Secret Scanner CLI](https://github.com/JuanCardesa/secret-scanner-cli) · my flagship project
-
-<p align="center">
+<p>
   <a href="https://github.com/JuanCardesa/secret-scanner-cli">
-    <img src="assets/secret-scanner-demo.gif" alt="Terminal demo of Secret Scanner CLI detecting and redacting synthetic secrets" width="820">
+    <img src="assets/secret-scanner-demo.gif" alt="Terminal recording: a local scan finds four synthetic secrets and prints them redacted" width="100%">
   </a>
 </p>
 
-A secret removed from the latest file can still be sitting in Git history. I built this defensive Python CLI to scan GitHub repositories and organizations through the API—without cloning them—plus local code and recent commits.
+- Regex patterns for 24 providers, plus entropy analysis for tokens with no known format.
+- Redacted output as a terminal table, JSON, HTML, or SARIF for GitHub code scanning.
+- Runs as a pre-commit hook or a GitHub Action, and can fail a CI build when it finds something.
 
-It combines patterns with entropy analysis, redacts matches before reporting, and produces terminal, JSON, HTML, or SARIF output. You can run it as a CI gate or pre-commit hook; it also ships as a [PyPI package](https://pypi.org/project/cardesa-secret-scanner/) and reusable GitHub Action.
+```bash
+pip install cardesa-secret-scanner
+```
 
-`Python` `GitHub API` `SARIF` `pytest` `GitHub Actions`
+[Code](https://github.com/JuanCardesa/secret-scanner-cli) · [PyPI](https://pypi.org/project/cardesa-secret-scanner/) · Python, asyncio, pytest
 
-### 🔎 The one that explains suspicious pages
+### [PhishLens](https://github.com/JuanCardesa/PhishLens)
 
-#### [PhishLens](https://github.com/JuanCardesa/PhishLens)
+A Chrome extension that scores how risky a page looks and lists the reasons. It works offline. An optional FastAPI backend adds PhishTank, TLS certificate and domain age checks, plus a small ML model.
 
-<p align="center">
-  <a href="https://juancardesa.github.io/PhishLens/">
-    <img src="assets/phishlens-risk-analysis.png" alt="Controlled PhishLens demo explaining the risk signals on a simulated phishing page" width="820">
+<p>
+  <a href="https://github.com/JuanCardesa/PhishLens">
+    <img src="assets/phishlens-detection.png" alt="PhishLens rates a cloned PayPal login 95 out of 100 and lists the reasons, on a local demo page" width="100%">
   </a>
 </p>
 
-I wanted a phishing assistant that did more than flash a red warning. PhishLens explains *why* a page looks risky using URL and privacy-preserving DOM signals, with optional threat intelligence, TLS, domain-age, and ML enrichment.
+- The backend receives the URL and technical page signals. Passwords, form values and page HTML stay in the browser.
+- While recording the demo I saw the ML model push the real PayPal login to "Suspicious". It had learned that any subdomain meant phishing. I rebuilt the dataset and precision fell from 99% to a more honest 78.5%. The [README](https://github.com/JuanCardesa/PhishLens#lessons-learned) has the details.
 
-It pairs a React/TypeScript Manifest V3 extension with a FastAPI backend, without sending full HTML, passwords, form values, or typed emails. The screenshot is a controlled local demo—not a live phishing site.
+[Code](https://github.com/JuanCardesa/PhishLens) · [Project site](https://juancardesa.github.io/PhishLens/) · TypeScript, React, FastAPI, scikit-learn, Docker
 
-[Try the project site](https://juancardesa.github.io/PhishLens/) · `TypeScript` `React` `FastAPI` `Manifest V3` `Docker`
+### [Threat Intel Honeypot](https://github.com/JuanCardesa/Threat-Intel-Honeypot) (in progress)
 
-### 🧪 The one still growing in the lab
+A Python pipeline that turns logs from a Cowrie SSH/Telnet honeypot into an anonymized dataset and a dashboard of possible MITRE ATT&CK techniques.
 
-#### [Threat Intel Honeypot](https://github.com/JuanCardesa/Threat-Intel-Honeypot) · work in progress
-
-<p align="center">
+<p>
   <a href="https://github.com/JuanCardesa/Threat-Intel-Honeypot">
-    <img src="assets/honeypot-lab.svg" alt="Threat Intel Honeypot local lab flow from Cowrie events to an anonymized dashboard" width="820">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/honeypot-pipeline-dark.svg">
+      <img src="assets/honeypot-pipeline-light.svg" alt="Pipeline: Cowrie, parse and anonymize, SQLite, dashboard with ATT&CK mapping" width="100%">
+    </picture>
   </a>
 </p>
 
-This is the project where being careful is part of the engineering. I'm building a local Cowrie lab and Python pipeline that parses, anonymizes, enriches, stores, and maps events to possible MITRE ATT&CK techniques.
+I have tested it with synthetic samples and a Cowrie capture I generated on my own machine. It has not faced the Internet yet; I want to finish the security checklist first.
 
-The pipeline works against synthetic samples and a self-generated local Cowrie capture. It has **not** been exposed to the Internet and doesn't claim any real-world attack data—that step stays behind a deliberate security checklist.
+[Code](https://github.com/JuanCardesa/Threat-Intel-Honeypot) · Python, pandas, SQLite, Docker
 
-`Python` `Cowrie` `Docker` `SQLite` `MITRE ATT&CK`
+## Stack
 
-## On my workbench right now
+- **Backend:** Python, FastAPI, Java, Spring Boot
+- **Data:** MySQL, SQLite
+- **Testing and delivery:** pytest, Docker, GitHub Actions
+- **Frontend:** TypeScript, React
 
-- Making the honeypot pipeline deployment-ready without rushing its safety boundaries.
-- Going deeper into backend engineering and Application Security.
-- Finishing my degree and getting ready for my first junior backend role.
+## Contact
 
-## My usual toolbox
-
-| What for | What I reach for |
-| --- | --- |
-| **Building backends** | `Python` `FastAPI` `Java` `Spring Boot` `REST APIs` |
-| **Thinking defensively** | `Secret detection` `Secure development` `Threat modeling` |
-| **Checking my work** | `pytest` `Testing` `GitHub Actions` `Git` |
-| **Shipping and storing** | `Docker` `SQL` `MySQL` `SQLite` |
-| **Building interfaces when needed** | `TypeScript` `React` |
-
-## Say hello
-
-Interested in backends, defensive security, or a tool that solves an oddly specific problem? I'd be happy to chat.
-
-[LinkedIn](https://www.linkedin.com/in/juan-cardesa-sosa-a39623258/) · [Portfolio](https://juancardesa.dev)
+If you're hiring for a junior backend role, or want to talk about any of these projects, message me on [LinkedIn](https://www.linkedin.com/in/juan-cardesa-sosa-a39623258/).
